@@ -1,0 +1,23 @@
+node_modules
+.pnpm-store
+dist
+playwright-report
+test-results
+*.tsbuildinfo
+.DS_Store
+
+# Local research inputs that are not part of the public product build.
+mxmh_survey_results.csv
+user_mental_heath_survey.csv
+data.csv
+data_by_artist.csv
+data_by_genres.csv
+data_by_year.csv
+data_w_genres.csv
+songs_cluster_data.csv
+Music Recommendation Algorithm.ipynb
+科研报告.docx
+情绪歌曲推荐展示网站-产品设计与技术方案.docx
+情绪歌曲推荐科研展示网站-产品设计与技术方案.docx
+情绪歌曲推荐科研展示网站-产品设计与技术方案.md
+.tmp_*

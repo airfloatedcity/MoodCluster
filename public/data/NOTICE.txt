@@ -1,0 +1,14 @@
+MoodCluster data notice
+
+The files in this directory are a compact, project-derived bundle based on
+the dataset “Spotify Dataset 1921–2020, 160k+ Tracks” by Yamac Eren Ay:
+https://www.kaggle.com/yamaerenay/spotify-dataset-19212020-160k-tracks
+
+Upstream license: Community Data License Agreement — Sharing, Version 1.0
+(SPDX: CDLA-Sharing-1.0): https://cdla.dev/sharing-1-0/
+
+These files contain project additions and transformations. Preserve this
+attribution and the unmodified CDLA-Sharing-1.0 terms when publishing or
+redistributing the data. See the repository DATASET.md for scope, changes and
+third-party rights. The application source code is licensed separately under
+the MIT License; that license does not relicense this data bundle.
