@@ -242,6 +242,7 @@ h4 { font-size: 1rem; line-height: 1.2; margin: 0; }
 .principles strong, .principles span { display: block; }
 .principles strong { font: 500 1.25rem var(--serif); }
 .principles span { color: var(--muted); font-size: .76rem; margin-top: 5px; }
+.principles a { color: inherit; text-underline-offset: 3px; }
 .disclaimer { border-left: 2px solid var(--teal); color: var(--muted); font-size: .82rem; margin: 32px 0 0; padding-left: 15px; }
 .project-profile { background: var(--ink); border-bottom: 0; color: var(--surface); }
 .project-profile .eyebrow { color: #7cddd4; }

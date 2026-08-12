@@ -3,7 +3,7 @@
   "clusterCount": 16,
   "genreCount": 13,
   "yearRange": [1921, 2020],
-  "source": "Spotify Dataset 1921–2020, 160k+ Tracks (derived release bundle)",
+  "source": "Spotify Dataset 1921–2020, 160k+ Tracks",
   "features": [
     "valence",
     "energy",
@@ -12,7 +12,7 @@
     "instrumentalness",
     "speechiness"
   ],
-  "method": "K-means clustering over offline acoustic features; genre labels are approximate human-readable lenses.",
-  "privacy": "Your choices shape this mix only and are cleared when you leave the page.",
-  "disclaimer": "Mood is a playlist setting, not a reading of your mental health."
+  "method": "K-means clustering over six acoustic features; genre labels are approximate, human-readable lenses.",
+  "privacy": "Your choices are used only to create the mix on this page.",
+  "disclaimer": "Mood changes playlist familiarity and variety; it is not a mental-health assessment."
 }

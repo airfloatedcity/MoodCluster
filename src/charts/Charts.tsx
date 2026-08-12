@@ -40,7 +40,7 @@ export function GenreCountChart({ genres, selected }: { genres: GenreSummary[]; 
     series: [{ type: 'bar', data: genres.map((g, index) => ({ value: g.trackCount, itemStyle: { color: g.name === selected ? '#17a9a0' : colors[index] } })), barMaxWidth: 26 }],
   };
   useChart(ref, option);
-  return <div ref={ref} className="chart-canvas" role="img" aria-label={`${selected} is highlighted in a bar chart comparing source-row counts across 13 genre lenses.`} />;
+  return <div ref={ref} className="chart-canvas" role="img" aria-label={`${selected} is highlighted in a bar chart comparing track counts across 13 genres.`} />;
 }
 
 export function AcousticRadarChart({ genre }: { genre: GenreSummary }) {
@@ -66,5 +66,5 @@ export function ClusterScatterChart({ points, selected }: { points: ClusterPoint
     series: [{ type: 'scatter', symbolSize: (value) => value[2] === selected ? 9 : 5, data: points.map((point) => [point.x, point.y, point.genre, point.name]), itemStyle: { color: (params) => (params.data as [number, number, string])[2] === selected ? '#17a9a0' : '#99aeb3', opacity: 0.7 } }],
   };
   useChart(ref, option);
-  return <div ref={ref} className="scatter-canvas" role="img" aria-label={`Stratified preview of ${points.length} offline tracks positioned by energy and valence. ${selected} points are highlighted.`} />;
+  return <div ref={ref} className="scatter-canvas" role="img" aria-label={`A sample of ${points.length} tracks positioned by energy and valence. ${selected} tracks are highlighted.`} />;
 }

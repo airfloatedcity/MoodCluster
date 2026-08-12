@@ -41,10 +41,14 @@ const score = (track: Track, prefs: Preferences, index: number): number => {
 
 const reasonFor = (track: Track, prefs: Preferences, familiar: boolean, diverseCount: number): string => {
   if (familiar) {
-    return `Matches your recent ${track.genre} listening (${prefs.frequency[track.genre]}); ranked within your selected genres.`;
+    return prefs.frequency[track.genre] === 'Very often'
+      ? `A strong ${track.genre} match for one of your most-played genres.`
+      : prefs.frequency[track.genre] === 'Often'
+        ? `A familiar ${track.genre} pick based on what you listen to often.`
+        : `A ${track.genre} pick from a genre you return to sometimes.`;
   }
-  if (diverseCount > 0) return `Added from ${track.genre} to widen the genre mix.`;
-  return `An exploration pick from ${track.genre}.`;
+  if (diverseCount > 0) return `${track.genre} adds another direction to your mix.`;
+  return `A first step beyond your recent genres, from ${track.genre}.`;
 };
 
 export function generatePlaylist(tracks: Track[], prefs: Preferences, count = 10): Recommendation[] {
@@ -135,8 +139,10 @@ export function generatePlaylist(tracks: Track[], prefs: Preferences, count = 10
   return chosen;
 }
 
-export function spotifySearchUrl(track: Pick<Track, 'name' | 'artist'>): string {
-  return `https://open.spotify.com/search/${encodeURIComponent(`${track.name} ${track.artist}`)}`;
+export function spotifyTrackUrl(track: Pick<Track, 'id' | 'name' | 'artist'>): string {
+  return track.id
+    ? `https://open.spotify.com/track/${encodeURIComponent(track.id)}`
+    : `https://open.spotify.com/search/${encodeURIComponent(`${track.name} ${track.artist}`)}`;
 }
 
 export { moodRatio, frequencyWeight };

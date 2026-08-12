@@ -1,8 +1,14 @@
 # MoodCluster
 
-MoodCluster is an English-first research demonstration for exploring acoustic
-music clusters and building a transparent 10-track playlist in the browser.
-It is a static React, TypeScript and Vite application.
+MoodCluster is a free, open-source music discovery experience. Explore how
+170,653 tracks form 16 acoustic clusters, then create an explainable 10-track
+playlist from your recent genres, listening frequency and current mood.
+
+The website combines two transparent layers:
+
+- an offline K-means study built from six acoustic features;
+- a browser-based, genre-first ranking that balances familiar tracks and
+  discovery without accounts, surveys or listening-history profiles.
 
 ## Run locally
 
@@ -17,13 +23,25 @@ Open the local URL printed by Vite. For a production build:
 pnpm build
 ```
 
+## How recommendations work
+
+The browser ranks a compact pool of 2,470 tracks using genre preference,
+listening frequency, popularity, release-year novelty and the selected mood
+balance. Good, Neutral and Low target familiar/discovery splits of 80/20,
+60/40 and 30/70. The playlist keeps one track per artist, no more than two per
+genre, avoids adjacent tracks from the same genre and uses a stable seed so the
+same choices produce the same result. “Try a different mix” changes that seed.
+
+Clusters and acoustic features explain the research map; they are not used as
+a hidden similarity score in the playlist ranking.
+
 ## Repository contents
 
 - `src/` — application interface, charts and playlist ranking.
-- `public/data/` — the compact release data bundle used by the demo.
-- `.github/workflows/deploy.yml` — optional GitHub Pages deployment workflow.
+- `public/data/` — the compact release data bundle used by the website.
+- `.github/workflows/deploy.yml` — GitHub Pages deployment workflow.
 
-## Licensing
+## Open-source and data licensing
 
 The original source code is available under the MIT License; see
 [`LICENSE`](LICENSE). The data bundle is not covered by the code license. Its
