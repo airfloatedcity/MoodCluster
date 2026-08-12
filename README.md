@@ -41,6 +41,10 @@ balance. Good, Neutral and Low target familiar/discovery splits of 80/20,
 genre, avoids adjacent tracks from the same genre and uses a stable seed so the
 same choices produce the same result. “Try a different mix” changes that seed.
 
+The documented coverage minimums are 3 genres for Good, 4 for Neutral and 5
+for Low. Because a genre can appear no more than twice in a 10-track playlist,
+every complete result covers at least 5 genres in practice.
+
 Clusters and acoustic features explain the research map; they are not used as
 a hidden similarity score in the playlist ranking.
 
