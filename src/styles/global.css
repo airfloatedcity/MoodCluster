@@ -204,6 +204,7 @@ h4 { font-size: 1rem; line-height: 1.2; margin: 0; }
 .mood-name { font: 500 1.8rem/1 var(--serif); }
 .mood-description { color: var(--muted); font-size: .82rem; margin-top: 12px; }
 .mood-ratio { color: var(--teal-dark); font: 11px var(--mono); margin-top: auto; padding-top: 20px; }
+.mood-target-note { color: var(--muted); font-size: .78rem; margin: 12px 0 0; }
 .constraints { border-top: 1px solid var(--line); display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); margin-top: 33px; padding-top: 20px; }
 .constraints strong, .constraints span { display: block; }
 .constraints strong { font: 11px var(--mono); margin-bottom: 5px; text-transform: uppercase; }

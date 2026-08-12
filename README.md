@@ -10,6 +10,15 @@ The website combines two transparent layers:
 - a browser-based, genre-first ranking that balances familiar tracks and
   discovery without accounts, surveys or listening-history profiles.
 
+## Data scopes
+
+- **Full study dataset:** 170,653 unique tracks. Genre counts, cluster counts
+  and acoustic-feature averages use this complete population.
+- **Acoustic map sample:** 608 tracks, used only to keep the scatter plot
+  readable in the browser. It does not determine the totals or recommendations.
+- **Recommendation pool:** 2,470 tracks (190 per genre), selected offline with
+  complete Spotify IDs, titles and artist names for fast browser ranking.
+
 ## Run locally
 
 ```bash
@@ -25,7 +34,7 @@ pnpm build
 
 ## How recommendations work
 
-The browser ranks a compact pool of 2,470 tracks using genre preference,
+The browser ranks the 2,470-track recommendation pool using genre preference,
 listening frequency, popularity, release-year novelty and the selected mood
 balance. Good, Neutral and Low target familiar/discovery splits of 80/20,
 60/40 and 30/70. The playlist keeps one track per artist, no more than two per

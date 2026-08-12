@@ -26,6 +26,14 @@ cluster coordinates and recommendation fields. Cluster and genre fields are
 project-derived additions; the files are therefore treated as enhanced data
 and are not presented as an unmodified copy of the upstream dataset.
 
+The published files have different, explicit scopes:
+
+- `genres.json` contains counts and aggregate acoustic features calculated
+  from all 170,653 unique study tracks.
+- `cluster-sample.json` contains 608 tracks used only for the scatter plot.
+- `tracks.json` contains a 2,470-track recommendation pool: 190 tracks for each
+  of the 13 genres, with complete Spotify IDs, titles and artist names.
+
 The full upstream CSV and the survey files are intentionally not part of this
 release. The compact bundle is provided for this research project. If you
 create or redistribute a data derivative, retain the upstream attribution,
