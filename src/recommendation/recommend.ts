@@ -41,67 +41,97 @@ const score = (track: Track, prefs: Preferences, index: number): number => {
 
 const reasonFor = (track: Track, prefs: Preferences, familiar: boolean, diverseCount: number): string => {
   if (familiar) {
-    return `Matches your recent ${track.genre} listening; marked as ${prefs.frequency[track.genre]}.`;
+    return `Matches your recent ${track.genre} listening (${prefs.frequency[track.genre]}); ranked within your selected genres.`;
   }
-  if (diverseCount > 0) return `Added from ${track.genre} to increase genre diversity.`;
+  if (diverseCount > 0) return `Added from ${track.genre} to widen the genre mix.`;
   return `An exploration pick from ${track.genre}.`;
 };
 
 export function generatePlaylist(tracks: Track[], prefs: Preferences, count = 10): Recommendation[] {
-  if (!prefs.genres.length) return [];
+  if (!prefs.genres.length || count <= 0) return [];
   const ratio = moodRatio[prefs.mood];
   const familiarTarget = Math.round(count * ratio.familiar);
-  const uniqueGenreTarget = Math.max(
-    prefs.genres.length,
-    prefs.mood === 'Good' ? 5 : prefs.mood === 'Neutral' ? 5 : 6,
-  );
+  const diverseTarget = count - familiarTarget;
+  const minimumGenreTarget = prefs.mood === 'Good' ? 3 : prefs.mood === 'Neutral' ? 4 : 5;
   const pool = tracks
     .map((track, index) => ({ track, index, familiar: prefs.genres.includes(track.genre) }))
     .sort((a, b) => score(b.track, prefs, b.index) - score(a.track, prefs, a.index));
+
+  type Candidate = (typeof pool)[number];
   const chosen: Recommendation[] = [];
   const artists = new Set<string>();
+  const names = new Set<string>();
   const genreCounts = new Map<Genre, number>();
   const genresSeen = new Set<Genre>();
   let familiarCount = 0;
   let diverseCount = 0;
 
-  const canTake = (candidate: { track: Track; familiar: boolean }) => {
-    if (artists.has(candidate.track.artist)) return false;
-    if ((genreCounts.get(candidate.track.genre) ?? 0) >= 2) return false;
-    if (genresSeen.size < uniqueGenreTarget && genresSeen.has(candidate.track.genre)) return false;
-    if (genresSeen.size >= uniqueGenreTarget && !genresSeen.has(candidate.track.genre)) return false;
-    if (candidate.familiar && familiarCount >= familiarTarget) return false;
-    if (!candidate.familiar && diverseCount >= count - familiarTarget) return false;
+  let lastGenre: Genre | undefined;
+
+  const canTake = (
+    candidate: Candidate,
+    options: { expectedFamiliar?: boolean; requireNewGenre: boolean; respectQuota: boolean; avoidAdjacent: boolean },
+  ) => {
+    const { track, familiar } = candidate;
+    if (options.expectedFamiliar !== undefined && familiar !== options.expectedFamiliar) return false;
+    if (artists.has(track.artist) || names.has(track.name)) return false;
+    if ((genreCounts.get(track.genre) ?? 0) >= 2) return false;
+    if (options.requireNewGenre && genresSeen.has(track.genre)) return false;
+    if (options.avoidAdjacent && lastGenre === track.genre) return false;
+    if (options.respectQuota) {
+      if (familiar && familiarCount >= familiarTarget) return false;
+      if (!familiar && diverseCount >= diverseTarget) return false;
+    }
     return true;
   };
 
-  for (const candidate of pool) {
-    if (!canTake(candidate)) continue;
+  const findCandidate = (expectedFamiliar?: boolean, allowAdjacentFallback = false): Candidate | undefined => {
+    const preferNewGenre = genresSeen.size < minimumGenreTarget;
+    // Ratio is the first pass. Coverage is a preference inside that pass, never a
+    // reason to take a different familiarity bucket. Strict adjacency strategies
+    // are always exhausted before the emergency same-genre fallback is considered.
+    const strategies = [
+      { requireNewGenre: preferNewGenre, respectQuota: true, avoidAdjacent: true },
+      { requireNewGenre: false, respectQuota: true, avoidAdjacent: true },
+      { requireNewGenre: false, respectQuota: false, avoidAdjacent: true },
+    ];
+    if (allowAdjacentFallback) {
+      strategies.push(
+        { requireNewGenre: preferNewGenre, respectQuota: true, avoidAdjacent: false },
+        { requireNewGenre: false, respectQuota: true, avoidAdjacent: false },
+        { requireNewGenre: false, respectQuota: false, avoidAdjacent: false },
+      );
+    }
+    for (const strategy of strategies) {
+      const candidate = pool.find((item) => canTake(item, { ...strategy, expectedFamiliar }));
+      if (candidate) return candidate;
+    }
+    return undefined;
+  };
+
+  const append = (candidate: Candidate) => {
     const { track, familiar } = candidate;
     chosen.push({ ...track, isFamiliar: familiar, reason: reasonFor(track, prefs, familiar, diverseCount) });
     artists.add(track.artist);
+    names.add(track.name);
     genreCounts.set(track.genre, (genreCounts.get(track.genre) ?? 0) + 1);
     genresSeen.add(track.genre);
+    lastGenre = track.genre;
     if (familiar) familiarCount += 1;
     else diverseCount += 1;
-    if (chosen.length === count) break;
+  };
+
+  // Interleave the two buckets whenever the highest-priority bucket would repeat
+  // the previous genre. This preserves the target ratio without producing a
+  // visible same-genre seam in an otherwise valid pool.
+  while (chosen.length < count) {
+    const familiarCandidate = familiarCount < familiarTarget ? findCandidate(true) : undefined;
+    const diverseCandidate = diverseCount < diverseTarget ? findCandidate(false) : undefined;
+    const candidate = familiarCandidate ?? diverseCandidate ?? findCandidate() ?? findCandidate(undefined, true);
+    if (!candidate) break;
+    append(candidate);
   }
 
-  // If a strict ratio cannot fill the list (for example a tiny fixture in a test),
-  // fill from the remaining ranked pool while retaining artist/genre caps.
-  if (chosen.length < count) {
-    for (const candidate of pool) {
-      if (chosen.length === count) break;
-      const { track, familiar } = candidate;
-      if (artists.has(track.artist) || (genreCounts.get(track.genre) ?? 0) >= 2) continue;
-      if (genresSeen.size < uniqueGenreTarget && genresSeen.has(track.genre)) continue;
-      chosen.push({ ...track, isFamiliar: familiar, reason: reasonFor(track, prefs, familiar, diverseCount) });
-      artists.add(track.artist);
-      genreCounts.set(track.genre, (genreCounts.get(track.genre) ?? 0) + 1);
-      genresSeen.add(track.genre);
-      if (!familiar) diverseCount += 1;
-    }
-  }
   return chosen;
 }
 
