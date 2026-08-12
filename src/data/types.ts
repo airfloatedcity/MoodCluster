@@ -4,8 +4,8 @@ export const GENRES = [
 ] as const;
 
 export type Genre = (typeof GENRES)[number];
-export type Mood = 'Good' | 'Neutral' | 'Low';
 export type Frequency = 'Sometimes' | 'Often' | 'Very often';
+export type TherapeuticFeedback = 'Improved' | 'No clear effect' | 'Felt worse';
 
 export interface Track {
   id: string;
@@ -20,6 +20,8 @@ export interface Track {
   danceability: number;
   acousticness: number;
   instrumentalness: number;
+  liveness: number;
+  loudness: number;
   speechiness: number;
 }
 
@@ -28,7 +30,7 @@ export interface GenreSummary {
   trackCount: number;
   cluster: number;
   clusterCounts: Record<string, number>;
-  averages: Pick<Track, 'valence' | 'energy' | 'danceability' | 'acousticness' | 'instrumentalness' | 'speechiness'>;
+  averages: Pick<Track, 'valence' | 'energy' | 'danceability' | 'acousticness' | 'instrumentalness' | 'liveness' | 'loudness' | 'speechiness'>;
   representativeTracks: Track[];
 }
 

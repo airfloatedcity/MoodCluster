@@ -40,19 +40,28 @@ export function GenreCountChart({ genres, selected }: { genres: GenreSummary[]; 
     series: [{ type: 'bar', data: genres.map((g, index) => ({ value: g.trackCount, itemStyle: { color: g.name === selected ? '#17a9a0' : colors[index] } })), barMaxWidth: 26 }],
   };
   useChart(ref, option);
-  return <div ref={ref} className="chart-canvas" role="img" aria-label={`${selected} is highlighted in a bar chart comparing track counts across 13 genres.`} />;
+  return <div ref={ref} className="chart-canvas" role="img" aria-label={`${selected} is highlighted in a bar chart comparing track counts across the available genre labels.`} />;
 }
 
 export function AcousticRadarChart({ genre }: { genre: GenreSummary }) {
   const ref = useRef<HTMLDivElement>(null);
-  const names = ['Valence', 'Energy', 'Danceability', 'Acousticness', 'Instrumentalness', 'Speechiness'];
+  const features = [
+    ['Valence', genre.averages.valence],
+    ['Energy', genre.averages.energy],
+    ['Loudness', (genre.averages.loudness + 60) / 64],
+    ['Danceability', genre.averages.danceability],
+    ['Acousticness', genre.averages.acousticness],
+    ['Instrumentalness', genre.averages.instrumentalness],
+    ['Liveness', genre.averages.liveness],
+    ['Speechiness', genre.averages.speechiness],
+  ] as const;
   const option: EChartsOption = {
     animationDuration: 450,
-    radar: { center: ['50%', '54%'], radius: '62%', indicator: names.map((name) => ({ name, max: 1 })), axisName: { color: '#53636a', fontSize: 10 }, splitArea: { areaStyle: { color: ['#fff', '#f6f8f8'] } }, splitLine: { lineStyle: { color: '#dbe4e5' } }, axisLine: { lineStyle: { color: '#dbe4e5' } } },
-    series: [{ type: 'radar', data: [{ value: names.map((_, index) => genre.averages[['valence', 'energy', 'danceability', 'acousticness', 'instrumentalness', 'speechiness'][index] as keyof typeof genre.averages]), name: genre.name, lineStyle: { color: '#168d86', width: 2 }, itemStyle: { color: '#168d86' }, areaStyle: { color: 'rgba(23, 169, 160, 0.22)' } }] }],
+    radar: { center: ['50%', '54%'], radius: '60%', indicator: features.map(([name]) => ({ name, max: 1 })), axisName: { color: '#53636a', fontSize: 9 }, splitArea: { areaStyle: { color: ['#fff', '#f6f8f8'] } }, splitLine: { lineStyle: { color: '#dbe4e5' } }, axisLine: { lineStyle: { color: '#dbe4e5' } } },
+    series: [{ type: 'radar', data: [{ value: features.map(([, value]) => Math.max(0, Math.min(1, value))), name: genre.name, lineStyle: { color: '#168d86', width: 2 }, itemStyle: { color: '#168d86' }, areaStyle: { color: 'rgba(23, 169, 160, 0.22)' } }] }],
   };
   useChart(ref, option);
-  return <div ref={ref} className="chart-canvas" role="img" aria-label={`${genre.name} acoustic feature radar chart. ${names.map((name, index) => `${name} ${genre.averages[['valence', 'energy', 'danceability', 'acousticness', 'instrumentalness', 'speechiness'][index] as keyof typeof genre.averages].toFixed(2)}`).join(', ')}.`} />;
+  return <div ref={ref} className="chart-canvas" role="img" aria-label={`${genre.name} radar chart using the study's eight acoustic features.`} />;
 }
 
 export function ClusterScatterChart({ points, selected }: { points: ClusterPoint[]; selected: Genre }) {

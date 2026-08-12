@@ -1,8 +1,8 @@
 # Data and attribution
 
-This release contains a compact, static data bundle under `public/data/` for
-the MoodCluster website. It contains no audio files, user accounts,
-listening histories, survey responses or Spotify API credentials.
+This release contains a compact, static music-data bundle under `public/data/`
+for the MoodCluster website. It contains no audio files, user accounts,
+row-level survey responses or Spotify API credentials.
 
 ## Upstream dataset
 
@@ -31,14 +31,18 @@ The published files have different, explicit scopes:
 - `genres.json` contains counts and aggregate acoustic features calculated
   from all 170,653 unique study tracks.
 - `cluster-sample.json` contains 608 tracks used only for the scatter plot.
-- `tracks.json` contains a 2,470-track recommendation pool: 190 tracks for each
-  of the 13 genres, with complete Spotify IDs, titles and artist names.
+- `tracks.json` contains a 2,470-track recommendation pool with Spotify IDs,
+  titles, artists and the eight acoustic features used by the research method.
 
-The full upstream CSV and the survey files are intentionally not part of this
-release. The compact bundle is provided for this research project. If you
-create or redistribute a data derivative, retain the upstream attribution,
-link to the unmodified CDLA-Sharing-1.0 agreement, and clearly identify your
-changes.
+The research also analyses the Kaggle project *Mental Health & Music
+Relationship Analysis & EDA* by Melissa Monfared. Row-level responses from
+that dataset are not redistributed in this release. The public prototype asks
+visitors to enter their own listening frequency and outcome for the current
+recommendation flow.
+
+The full upstream files are not part of this release. If you create or
+redistribute a data derivative, retain upstream attribution, link to the
+unmodified data agreement and clearly identify your changes.
 
 ## Spotify and third-party rights
 

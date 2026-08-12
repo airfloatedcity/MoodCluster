@@ -5,14 +5,16 @@
   "yearRange": [1921, 2020],
   "source": "Spotify Dataset 1921–2020, 160k+ Tracks",
   "features": [
-    "valence",
-    "energy",
     "danceability",
+    "energy",
+    "loudness",
     "acousticness",
     "instrumentalness",
-    "speechiness"
+    "liveness",
+    "speechiness",
+    "valence"
   ],
-  "method": "K-means clustering over six acoustic features; genre labels are approximate, human-readable lenses.",
-  "privacy": "Your choices are used only to create the mix on this page.",
-  "disclaimer": "Mood changes playlist familiarity and variety; it is not a mental-health assessment."
+  "method": "Z-score standardisation and K-means clustering over eight acoustic features, followed by history-feedback recommendation rules.",
+  "privacy": "The public prototype uses the history and feedback you enter to generate the current playlist.",
+  "disclaimer": "This research prototype does not diagnose, treat or replace professional mental-health care."
 }

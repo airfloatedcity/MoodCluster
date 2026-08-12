@@ -12,3 +12,7 @@ attribution and the unmodified CDLA-Sharing-1.0 terms when publishing or
 redistributing the data. See the repository DATASET.md for scope, changes and
 third-party rights. The application source code is licensed separately under
 the MIT License; that license does not relicense this data bundle.
+
+The research report also references “Mental Health & Music Relationship
+Analysis & EDA” by Melissa Monfared on Kaggle. Row-level survey responses from
+that project are not redistributed in this website bundle.
